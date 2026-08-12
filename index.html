@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Me — Built-In Answers Only</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F7EF; --bg-alt:#E9F1E1; --ink:#152318; --ink-soft:#4B5C4F;
+    --primary:#22593F; --primary-light:#3D8059; --accent:#E8AD3D;
+    --card:#FFFFFF; --line:#CFE0C4; --danger:#BD5238;
+    --shadow: 0 10px 30px -12px rgba(21,35,24,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink); font-family:'Work Sans', sans-serif;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    padding:24px 16px 40px;
+  }
+  h1{font-family:'Fraunces', serif; font-weight:700; font-size:1.6rem; margin:6px 0 2px;}
+  .sub{color:var(--ink-soft); font-size:0.9rem; margin:0 0 20px; text-align:center; max-width:46ch;}
+  .tag{
+    font-family:'Space Mono', monospace; font-size:0.68rem; text-transform:uppercase;
+    letter-spacing:0.1em; background:var(--bg-alt); border:1px solid var(--line);
+    padding:5px 10px; border-radius:100px; color:var(--primary); margin-bottom:10px;
+  }
+  .chat-shell{
+    width:100%; max-width:520px; background:var(--card); border:1px solid var(--line);
+    border-radius:20px; box-shadow:var(--shadow); display:flex; flex-direction:column;
+    height:70vh; overflow:hidden;
+  }
+  .chat-body{flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:12px;}
+  .msg{max-width:85%; padding:11px 14px; border-radius:14px; line-height:1.55; font-size:0.93rem; white-space:pre-wrap;}
+  .msg.bot{background:var(--bg-alt); align-self:flex-start; border-bottom-left-radius:4px;}
+  .msg.user{background:var(--primary); color:#fff; align-self:flex-end; border-bottom-right-radius:4px;}
+  .msg.miss{background:#F7E1DB; color:var(--danger); align-self:flex-start;}
+  .chat-input-row{display:flex; gap:8px; padding:14px; border-top:1px solid var(--line);}
+  .chat-input-row input{
+    flex:1; border:1.5px solid var(--line); border-radius:100px; padding:11px 16px;
+    font-family:'Work Sans', sans-serif; font-size:0.94rem; background:var(--bg);
+  }
+  .chat-input-row input:focus-visible{outline:2px solid var(--accent);}
+  .chat-input-row button{
+    flex:none; width:42px; height:42px; border-radius:50%; background:var(--primary);
+    color:#fff; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .chat-input-row button:hover{background:var(--primary-light);}
+  footer{color:var(--ink-soft); font-size:0.75rem; margin-top:18px; text-align:center; max-width:46ch;}
+</style>
+</head>
+<body>
+
+  <span class="tag">No internet · no API · fully built-in</span>
+  <h1>Ask Me Anything</h1>
+  <p class="sub">This version has no live AI connection — every answer is written directly into the code. Ask something outside the list and it'll say so.</p>
+
+  <div class="chat-shell">
+    <div class="chat-body" id="chat-body">
+      <div class="msg bot">Hi! Ask me about things like: cat digestion, what is life, what is education, Afghanistan, C++, Python, or JavaScript.</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Type a question…" autocomplete="off">
+      <button id="chat-send" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M4 12L20 4L13 20L11 13L4 12Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <footer>Every answer here is hardcoded — nothing is fetched from the internet, so nothing can change or go offline.</footer>
+
+<script>
+(function(){
+
+  // Every reply below is written directly into the code — there is no
+  // fetch(), no API key, and no internet connection required.
+  const KB = [
+    { test:m=>/\b(hi|hello|hey|yo)\b/.test(m),
+      reply:"Hi! How can I help you?" },
+
+    { test:m=>/how('?s| is| are)?\s*(you|it going|things)/.test(m),
+      reply:"I'm doing well, thanks for asking! How about you?" },
+
+    { test:m=>/cat.*digest|digest.*cat/.test(m),
+      reply:"A cat's digestive system is built for a meat-heavy diet. Food goes from the mouth to a highly acidic stomach that breaks down protein, then to the small intestine where most nutrients are absorbed, and finally the large intestine, which absorbs water before waste leaves the body. Because meat digests faster than plants, a cat's whole digestive tract is shorter than a human's." },
+
+    { test:m=>/what\s+is\s+life\b/.test(m),
+      reply:"That one's been debated for centuries! Broadly, life is what living things do — growing, adapting, reproducing, and responding to their environment. Beyond biology, many people also use the word to mean the search for meaning or purpose." },
+
+    { test:m=>/what\s+is\s+education\b/.test(m),
+      reply:"Education is the process of gaining knowledge, skills, and understanding — through school, self-study, or life experience — that helps a person grow and function in society." },
+
+    { test:m=>/(define|what\s+is)\s+adapt(ation)?/.test(m),
+      reply:"Adaptation is a trait or behavior that helps a living thing survive and reproduce in its environment. It can be physical, like a polar bear's thick fur, or behavioral, like migration — and it develops over generations through natural selection." },
+
+    { test:m=>/(define|what\s+is)\s+independence\s+day/.test(m),
+      reply:"Independence Day is a public holiday a country celebrates to mark the anniversary of gaining independence from foreign rule. Most countries have their own, on different dates." },
+
+    { test:m=>/taliban.*(take|control|power|rule)|when.*taliban|afghanistan.*(independence|declared)/.test(m),
+      reply:"The Taliban retook control of Afghanistan on August 15, 2021, entering the capital, Kabul, as U.S. and allied forces withdrew. Afghanistan's independence refers to a separate, much earlier event: the country gained full control over its foreign affairs from British influence on August 19, 1919, after the Third Anglo-Afghan War — that date is still marked as Afghanistan's Independence Day." },
+
+    { test:m=>/who.*(leader|rules?|in charge|president).*afghanistan|afghanistan.*(leader|ruler|president)/.test(m),
+      reply:"Since 2021, Afghanistan has been governed by the Taliban, with Hibatullah Akhundzada holding the title of Supreme Leader. This government is not widely recognized internationally, and most countries do not have formal diplomatic relations with it." },
+
+    { test:m=>/afghanistan.*(rich|wealth|poor|economy)/.test(m),
+      reply:"No — Afghanistan is one of the poorest countries in the world. Its economy relies heavily on agriculture and international aid, and decades of conflict have significantly limited its development." },
+
+    { test:m=>/where.*afghanistan|(about|information).*afghanistan|afghanistan.*(where|location)/.test(m),
+      reply:"Afghanistan is a landlocked country in South-Central Asia, bordered by Pakistan, Iran, Turkmenistan, Uzbekistan, Tajikistan, and a small stretch of China. Its capital is Kabul." },
+
+    { test:m=>/richest\s+person|who.*richest.*(world|earth)/.test(m),
+      reply:"Rankings shift often, but recent lists from Forbes and Bloomberg have most frequently placed Elon Musk at or near the top of the world's richest people, largely tied to Tesla and SpaceX. Since this changes regularly, a live ranking source will always be more current than a fixed answer like this one." },
+
+    { test:m=>/middle\s+east/.test(m),
+      reply:"This is a fast-moving, evolving situation involving several countries and conflicts, so a fixed, hardcoded answer here can't stay accurate for long. For anything current, it's best to check a live news source rather than rely on a built-in reply." },
+
+    { test:m=>/c\+\+|c plus plus/.test(m),
+        reply:"C++ is a general-purpose programming language known for speed and close control over system resources. It's widely used in game development, operating systems, and other performance-critical software." },
+
+    { test:m=>/\bpython\b/.test(m),
+      reply:"Python is a beginner-friendly programming language known for its clean, readable syntax. It's widely used in web development, data science, automation, and AI." },
+
+    { test:m=>/javascript/.test(m),
+      reply:"JavaScript is a programming language that makes webpages interactive — it can respond to clicks, update content instantly, and communicate with servers." },
+  ];
+
+  function checkKB(message){
+    const m = message.toLowerCase().trim();
+    for(const entry of KB){
+      if(entry.test(m)) return entry.reply;
+    }
+    return null;
+  }
+
+  const body = document.getElementById('chat-body');
+  const input = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('chat-send');
+
+  function addMessage(text, cls){
+    const el = document.createElement('div');
+    el.className = 'msg ' + cls;
+    el.textContent = text;
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function handleMessage(text){
+    if(!text.trim()) return;
+    addMessage(text, 'user');
+    input.value = '';
+    const hit = checkKB(text);
+    if(hit){
+      addMessage(hit, 'bot');
+    } else {
+      addMessage("That's not one of the built-in answers yet.", 'miss');
+    }
+  }
+
+  sendBtn.addEventListener('click', () => handleMessage(input.value));
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') handleMessage(input.value); });
+
+})();
+</script>
+</body>
+</html>
